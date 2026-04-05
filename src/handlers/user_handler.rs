@@ -1,9 +1,9 @@
 use actix_web::{HttpResponse, Responder, web};
 use sqlx::MySqlPool;
 
-pub async fn get_products(pool: web::Data<MySqlPool>) -> impl Responder {
+pub async fn get_users(pool: web::Data<MySqlPool>) -> impl Responder {
     let result = sqlx::query!(
-        "SELECT product_id, product_name, mrp, offer_price FROM products"
+        "SELECT user_id, username, mobile FROM users"
     )
     .fetch_all(pool.get_ref())
     .await;

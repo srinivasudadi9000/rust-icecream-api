@@ -2,15 +2,9 @@ use actix_web::{App, HttpServer, web};
 use sqlx::MySqlPool;
 
 mod db;
-mod routes {
-    pub mod product_routes;
-}
-mod handlers {
-    pub mod product_handler;
-}
-mod models {
-    pub mod product_model;
-}
+mod routes;
+mod handlers;
+mod models;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
@@ -19,12 +13,14 @@ async fn main() -> std::io::Result<()> {
     let db_url = std::env::var("DATABASE_URL").unwrap();
     let pool = MySqlPool::connect(&db_url).await.unwrap();
 
+    let port = std::env::var("PORT").unwrap_or("8080".to_string());
+
     HttpServer::new(move || {
         App::new()
             .app_data(web::Data::new(pool.clone()))
-            .configure(routes::product_routes::config)
+            .configure(routes::user_routes::config)
     })
-    .bind(("0.0.0.0", 8080))?
+    .bind(format!("0.0.0.0:{}", port))?
     .run()
     .await
 }
